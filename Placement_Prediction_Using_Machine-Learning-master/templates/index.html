@@ -3,24 +3,86 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="static/css/style.css">
-    <title>Placement Prediction</title>
+    <title>Predict Your Placement</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style_modern.css') }}">
+    <style>
+        /* Range slider styling */
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            background: #333;
+            border-radius: 5px;
+            outline: none;
+            padding: 0;
+            border: none;
+            margin-top: 10px;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--sc-orange);
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+            box-shadow: 0 0 10px rgba(255, 85, 0, 0.5);
+        }
+
+        .range-header {
+            display: flex; 
+            justify-content: space-between; 
+            color: var(--sc-text-main);
+            font-size: 0.95rem;
+        }
+
+        .val-badge {
+            background-color: var(--sc-orange);
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        .btn.loading {
+            background-color: #555 !important;
+            border-color: #555 !important;
+            cursor: not-allowed;
+            color: #bbb;
+        }
+    </style>
 </head>
 <body>
+    <nav class="navbar">
+        <div class="logo">Placement Predictor</div>
+        <div class="menu">
+            <ul>
+                <li><a href="/">HOME</a></li>
+                <li><a href="/about">ABOUT</a></li>
+            </ul>
+        </div>
+    </nav>
+
     <div class="container">
         <header>
-            <h1>Placement Prediction App</h1>
+            <h1>Student Credentials</h1>
         </header>
-        <form action="{{ url_for('predict') }}" method="GET">
+        <form id="prediction-form" action="{{ url_for('predict') }}" method="GET">
             <div class="form-grid">
                 <div class="form-group">
-                    <label for="name">Name</label>
-                    <input type="text" id="name" name="name" required>
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" placeholder="John Doe" required>
                 </div>
                 <div class="form-group">
                     <label for="branch">Branch</label>
                     <select id="branch" name="branch" required>
-                        <option value="" disabled selected>Select branch</option>
+                        <option value="" disabled selected>Select branch...</option>
                         <option>CSE</option>
                         <option>ISE</option>
                         <option>ECE</option>
@@ -31,23 +93,28 @@
                         <option>CSE-CY</option>
                     </select>
                 </div>
+                
                 <div class="form-group">
-                    <label for="cgpa">CGPA</label>
-                    <input type="number" id="cgpa" name="cgpa" min="0" max="10" step="0.01" required>
+                    <div class="range-header">
+                        <label for="cgpa">CGPA (Out of 10)</label>
+                        <span class="val-badge" id="cgpa-val">5.00</span>
+                    </div>
+                    <input type="range" id="cgpa" name="cgpa" min="0" max="10" step="0.01" value="5">
+                </div>
+
+                <div class="form-group">
+                    <label for="skills">Technical Skills (Comma separated)</label>
+                    <input type="text" id="skills" name="skills" placeholder="Java, Python, SQL" required>
                 </div>
                 <div class="form-group">
-                    <label for="skills">Skills</label>
-                    <input type="text" id="skills" name="skills" required>
-                </div>
-                <div class="form-group">
-                    <label for="internship">Internship</label>
+                    <label for="internship">Internship Experience</label>
                     <select id="internship" name="internship" required>
                         <option value="1">Yes</option>
                         <option value="0">No</option>
                     </select>
                 </div>
                 <div class="form-group">
-                    <label for="hackathon">Hackathon</label>
+                    <label for="hackathon">Hackathon Participations</label>
                     <select id="hackathon" name="hackathon" required>
                         <option value="1">Yes</option>
                         <option value="0">No</option>
@@ -55,35 +122,91 @@
                 </div>
                 <div class="form-group">
                     <label for="projects">Major Projects</label>
-                    <input type="number" id="projects" name="projects" min="0" required>
+                    <input type="number" id="projects" name="projects" min="0" placeholder="0" required>
                 </div>
                 <div class="form-group">
-                    <label for="workshops">Certifications</label>
-                    <input type="number" id="workshops" name="workshops" min="0" required>
+                    <label for="workshops">Certifications / Workshops</label>
+                    <input type="number" id="workshops" name="workshops" min="0" placeholder="0" required>
                 </div>
                 <div class="form-group">
                     <label for="mini_projects">Mini Projects</label>
-                    <input type="number" id="mini_projects" name="mini_projects" min="0" required>
+                    <input type="number" id="mini_projects" name="mini_projects" min="0" placeholder="0" required>
                 </div>
+
                 <div class="form-group">
-                    <label for="communication_skills">Communication Rating</label>
-                    <input type="number" id="communication_skills" name="communication_skills" min="0" max="10" step="0.1" required>
+                    <div class="range-header">
+                        <label for="communication_skills">Communication Rating</label>
+                        <span class="val-badge" id="comm-val">5.0</span>
+                    </div>
+                    <input type="range" id="communication_skills" name="communication_skills" min="0" max="10" step="0.1" value="5">
                 </div>
+
                 <div class="form-group">
-                    <label for="tw_percentage">12th Percentage</label>
-                    <input type="number" id="tw_percentage" name="tw_percentage" min="0" max="100" step="0.01" required>
+                    <div class="range-header">
+                        <label for="tw_percentage">12th Percentage</label>
+                        <span class="val-badge" id="tw-val">75%</span>
+                    </div>
+                    <input type="range" id="tw_percentage" name="tw_percentage" min="0" max="100" step="0.01" value="75">
                 </div>
+
                 <div class="form-group">
-                    <label for="te_percentage">10th Percentage</label>
-                    <input type="number" id="te_percentage" name="te_percentage" min="0" max="100" step="0.01" required>
+                    <div class="range-header">
+                        <label for="te_percentage">10th Percentage</label>
+                        <span class="val-badge" id="te-val">75%</span>
+                    </div>
+                    <input type="range" id="te_percentage" name="te_percentage" min="0" max="100" step="0.01" value="75">
                 </div>
-                <div class="form-group">
-                    <label for="backlogs">Backlogs</label>
-                    <input type="number" id="backlogs" name="backlogs" min="0" required>
+
+                <div class="form-group" style="grid-column: 1 / -1;">
+                    <label for="backlogs">Active Backlogs</label>
+                    <input type="number" id="backlogs" name="backlogs" min="0" placeholder="0 (0 is best)" required>
                 </div>
             </div>
-            <button type="submit">Predict Placement</button>
+            <button type="submit" id="submit-btn" class="btn">Run Prediction Algorithm</button>
         </form>
     </div>
+
+    <!-- JavaScript Integrations -->
+    <script>
+        // 1. Live Range Slider Functionality
+        const inputs = [
+            { id: 'cgpa', valId: 'cgpa-val', format: v => Number(v).toFixed(2) },
+            { id: 'communication_skills', valId: 'comm-val', format: v => Number(v).toFixed(1) },
+            { id: 'tw_percentage', valId: 'tw-val', format: v => Number(v).toFixed(1) + '%' },
+            { id: 'te_percentage', valId: 'te-val', format: v => Number(v).toFixed(1) + '%' }
+        ];
+
+        inputs.forEach(input => {
+            const rangeElement = document.getElementById(input.id);
+            const valElement = document.getElementById(input.valId);
+            
+            rangeElement.addEventListener('input', function() {
+                valElement.innerText = input.format(this.value);
+            });
+        });
+
+        // 2. Simulated "AI Processing" loading state
+        document.getElementById('prediction-form').addEventListener('submit', function(e) {
+            const btn = document.getElementById('submit-btn');
+            
+            // If already loading, prevent duplicate submits
+            if (btn.classList.contains('loading')) {
+                e.preventDefault();
+                return;
+            }
+
+            // We let the form submit natively, but we fake a loading state visually for 2 seconds
+            // To do this via a delayed submit, we pause the event, run the timeout, and then force submission.
+            e.preventDefault();
+            
+            btn.innerHTML = 'Processing Data... <span style="font-size:12px;">⌛</span>';
+            btn.classList.add('loading');
+
+            const form = this;
+            setTimeout(() => {
+                form.submit();
+            }, 1200); // 1.2 second dramatic pause to mimic deep computation
+        });
+    </script>
 </body>
 </html>

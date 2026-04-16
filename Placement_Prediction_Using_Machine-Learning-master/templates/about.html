@@ -1,42 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>PLACEMENT PREDICTION</title>
-    <link
-      rel="stylesheet"
-      href="{{ url_for('static', filename='css/style3.css') }}"
-    />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Placement Prediction Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style_modern.css') }}">
 </head>
 <body>
+    <nav class="navbar">
+        <div class="logo">Placement Predictor</div>
+        <div class="menu">
+            <ul>
+                <li><a href="/">HOME</a></li>
+                <li><a href="/about" style="color: var(--sc-text-main);">ABOUT</a></li>
+            </ul>
+        </div>
+    </nav>
 
-    <div class="main">
-        <div class="navbar">
-            <div class="icon">
-                <h2 class="logo">PLACEMENT PREDICTION</h2>
-            </div>
+    <div class="container" style="max-width: 800px; margin-top: 5rem;">
+        <h1 style="color: var(--sc-orange); margin-bottom: 2rem;">About the Platform</h1>
+        
+        <p style="font-size: 1.1rem; line-height: 1.8;">
+            The Placement Prediction App is a cutting-edge tool designed to empower students and job seekers in navigating the competitive job market. Leveraging an advanced algorithmic scoring system, the platform instantly analyzes academic performance, project execution, and industry trends to predict the exact likelihood of a successful campus placement.
+        </p>
 
-            <div class="menu">
-                <ul>
-                    <li><a href="/">HOME</a></li>
-                    <li><a href="/about">ABOUT</a></li>
-                    
-                </ul>
-            </div>
+        <p style="font-size: 1.1rem; line-height: 1.8;">
+            Instead of simply stating "yes" or "no", our backend strictly computes dynamic expected salary tiers using core metrics like active backlogs, CGPA, hackathon participations, and technical skillset volume. 
+        </p>
 
-            
-        </div> 
-        <div class="content">
-            <p class="par">The Placement Prediction App is a cutting-edge tool designed to empower students 
-                 and job<br> seekers in navigating the competitive job market. Leveraging advanced algorithms,
-                  the app<br> analyzes resumes, academic performance, and industry trends to predict the likelihood 
-                  of <br>successful job placements. Users receive personalized recommendations for skill enhancement<br>
-                   and educational paths, ensuring alignment with current market demands. The app also provides<br> insights
-                    into company hiring patterns, interview preparation tips, and real-time notifications for <br>relevant 
-                    job opportunities. With a user-friendly interface and seamless navigation, this app<br> aims to revolutionize
-                     career planning by offering data-driven predictions and actionable<br> insights, ultimately enhancing
-                      individuals' employability and success in securing their<br> desired placements.</p>
+        <h3 style="color: var(--sc-text-main); margin: 2rem 0 1rem 0;">Our Mission</h3>
+        <p style="font-size: 1.1rem; line-height: 1.8;">
+            With a lightning-fast, user-friendly interface modeled after leading modern tech platforms, this application aims to revolutionize career planning by offering brutal, realistic, data-driven predictions—ultimately enhancing individuals' employability through immediate tactical feedback.
+        </p>
 
-                
-    <script src="https://unpkg.com/ionicons@5.4.0/dist/ionicons.js"></script>
+        <div style="margin-top: 3rem; border-top: 1px solid var(--sc-border); padding-top: 2rem;">
+            <a href="/index" class="btn">Test Your Profile Now</a>
+        </div>
+    </div>
 </body>
 </html>

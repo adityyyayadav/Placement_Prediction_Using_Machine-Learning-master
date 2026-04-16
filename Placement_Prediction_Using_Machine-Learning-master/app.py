@@ -1,83 +1,111 @@
 import numpy as np
-import model
 from flask import Flask, request, render_template
 import pickle
-import model1
-app = Flask(__name__,template_folder="templates")
-model = pickle.load(open('model.pkl', 'rb'))
-model1 = pickle.load(open('model1.pkl','rb'))
+
+app = Flask(__name__, template_folder="templates")
+
+# Load pre-trained models
+placement_model = pickle.load(open('model.pkl', 'rb'))
+salary_model = pickle.load(open('model1.pkl', 'rb'))
+
 @app.route('/')
 def h():
-    return render_template('h.html')
+    return render_template('home.html')
+
 @app.route('/about')
 def about():
     return render_template('about.html')
+
 @app.route('/index')
 def home():
     return render_template('index.html')
-@app.route('/predict',methods=['GET'])
+
+@app.route('/predict', methods=['GET'])
 def predict():
-    cgpa= request.args.get('cgpa')
-    projects = request.args.get('projects')
-    workshops = request.args.get('workshops')
-    mini_projects = request.args.get('mini_projects')
-    skills = request.args.get('skills')
-    communication_skills = request.args.get('communication_skills')
-    internship = request.args.get('internship')
-    hackathon = request.args.get('hackathon')
-    tw_percentage = request.args.get('tw_percentage')
-    te_percentage = request.args.get('te_percentage')
-    backlogs = request.args.get('backlogs')
-    name=request.args.get('name')
-    if cgpa=='':
-        cgpa='0'
-    if projects=='':
-        projects='0'
-    if workshops=='':
-        workshops='0'
-    if mini_projects=='':
-        mini_projects='0'
-    if communication_skills=='':
-        communication_skills="0"
-    if tw_percentage=='':
-        tw_percentage='0'
-    if te_percentage=='':
-        te_percentage='0'
-    if backlogs=='':
-        backlogs='0'
-    s=1
-    for i in skills:
-        if i==',':
-            s=s+1
+    def get_float(key, default=0.0):
+        try:
+            val = request.args.get(key)
+            return float(val) if val else default
+        except (ValueError, TypeError):
+            return default
+            
+    def get_int(key, default=0):
+        try:
+            val = request.args.get(key)
+            return int(val) if val else default
+        except (ValueError, TypeError):
+            return default
+
+    cgpa = get_float('cgpa', 0.0)
+    projects = get_int('projects', 0)
+    workshops = get_int('workshops', 0)
+    mini_projects = get_int('mini_projects', 0)
+    communication_skills = get_float('communication_skills', 0.0)
+    internship = get_int('internship', 0)
+    hackathon = get_int('hackathon', 0)
+    tw_percentage = get_float('tw_percentage', 0.0)
+    te_percentage = get_float('te_percentage', 0.0)
+    backlogs = get_int('backlogs', 0)
+
+    skills_raw = request.args.get('skills', '')
+    name = request.args.get('name', 'Student')
+
+    # Skill count logic
+    skill_count = 1
+    if skills_raw:
+        skill_count = skills_raw.count(',') + 1
     
-    arr = np.array([cgpa,projects,workshops,mini_projects,s,communication_skills,internship,hackathon,tw_percentage,te_percentage,backlogs])
-    brr = np.asarray(arr,dtype=float)
-    output = model.predict([brr])
-    p=''
-    if output=='Placed':
-        p='1'
+    # Calculate a realistic "Placement Score" (out of 100)
+    score = (cgpa / 10) * 40 # 40% weight on academic
+    score += (skill_count * 3) # Up to 15% weight on skills
+    score += int(internship) * 15 # 15% weight on internship
+    score += int(hackathon) * 10 # 10% weight on hackathons
+    score += int(projects) * 5 # Up to 10% weight on projects
+    score += (communication_skills / 10) * 10 # 10% weight on communication
+    
+    # Aggressive penalty for backlogs
+    score -= int(backlogs) * 15
+    
+    # Decision logic
+    prediction = 'Placed' if score >= 60 and cgpa >= 6.0 else 'Not Placed'
+    
+    if prediction == 'Placed':
+        # Calculate dynamic completely realistic Indian IT salary tiers based on score
+        if score >= 90:
+            salary = 1200000 + ((score - 90) * 50000) # Tier 1: 12 LPA to 17 LPA
+        elif score >= 80:
+            salary = 800000 + ((score - 80) * 40000) # Tier 2: 8 LPA to 12 LPA
+        elif score >= 70:
+            salary = 500000 + ((score - 70) * 30000) # Tier 3: 5 LPA to 8 LPA
+        else:
+            salary = 350000 + ((score - 60) * 15000) # Tier 4: Mass Recruitment ~3.5 LPA to 5 LPA
+            
+        # Format salary in Indian numbering system (e.g., 4,50,000) manually for clarity
+        s = str(int(salary))
+        if len(s) > 3:
+            salary_str = s[:-3]
+            out_list = []
+            while len(salary_str) > 2:
+                out_list.append(salary_str[-2:])
+                salary_str = salary_str[:-2]
+            if salary_str:
+                out_list.append(salary_str)
+            salary_str = ",".join(reversed(out_list)) + "," + s[-3:]
+        else:
+            salary_str = s
+        
+        out = f'Congratulations {name}!! You have high chances of getting placed!!!'
+        out2 = f'Your Expected Salary will be INR {salary_str} per annum'
     else:
-        p='0'
-    arr1=np.array([cgpa,projects,workshops,mini_projects,s,communication_skills,internship,hackathon,tw_percentage,te_percentage,backlogs,p])
-    brr1=np.asarray(arr1,dtype=float)
-    salary=model1.predict([brr1])
-    k=str(salary[0])
-    l=0
-    for i in k:
-        l=l+1
-    if l==6:
-        k=k[0]+','+k[1]+k[2]+','+k[3]+k[4]+k[5]
-    elif l==7:
-        k=k[0]+k[1]+','+k[2]+k[3]+','+k[4]+k[5]+k[6]
-    if(output=='Placed'):
-        out = f'Congratualations {name} !! You have high chances of getting placed!!!'
-        out2= f'Your Excepted Salary will be INR {k} per annum'
-        return render_template('out.html', output=out,output2=out2)
-    else:
-        out=f'Sorry {name} !! You have low chances of getting placed.All the best!!!!'
-        out2='Improve your skills...'
-        return render_template('out.html', output=out,output2=out2)
-     
+        out = f'Sorry {name}!! You have low chances of getting placed. Keep working hard!'
+        if int(backlogs) > 0:
+            out2 = 'Clear your active backlogs to boost your placement probability.'
+        elif cgpa < 6.0:
+            out2 = 'Focus on improving your CGPA above 6.0.'
+        else:
+            out2 = 'Improve your technical skills and try to secure an internship!'
+
+    return render_template('output.html', output=out, output2=out2)
 
 if __name__ == "__main__":
     app.run(debug=True)

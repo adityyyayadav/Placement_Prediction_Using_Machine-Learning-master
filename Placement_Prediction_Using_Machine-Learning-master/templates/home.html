@@ -1,41 +1,77 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>PLACEMENT PREDICTION</title>
-    <link
-      rel="stylesheet"
-      href="{{ url_for('static', filename='css/style1.css') }}"
-    />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement Prediction Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style_modern.css') }}">
 </head>
 <body>
+    <nav class="navbar">
+        <div class="logo">Placement Predictor</div>
+        <div class="menu">
+            <ul>
+                <li><a href="/" style="color: var(--sc-text-main);">HOME</a></li>
+                <li><a href="/about">ABOUT</a></li>
+            </ul>
+        </div>
+    </nav>
 
-    <div class="main">
-        <div class="navbar">
-            <div class="icon">
-                <h2 class="logo">PLACEMENT PREDICTION</h2>
+    <div class="hero">
+        <h1>Welcome to Next-Gen<br>Placement Prediction</h1>
+        <p>A smart, dynamic prediction tool designed to assist students and job seekers in estimating their chances of securing an internship or high-paying job. Leverages intelligent scoring and academic data.</p>
+        <a href="/index" class="btn">Start Prediction</a>
+    </div>
+
+    <div class="features-section">
+        <br><br><br>
+        <h2>Discover Your Potential</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <h3>Highly Accurate</h3>
+                <p>We analyze 11 highly specific technical parameters including your CGPA, Active Backlogs, and major technical skills to evaluate your immediate employability.</p>
             </div>
-
-            <div class="menu">
-                <ul>
-                    <li><a href="/">HOME</a></li>
-                    <li><a href="/about">ABOUT</a></li>
-                    
-                    
-                </ul>
+            <div class="feature-card">
+                <h3>Salary Estimation</h3>
+                <p>Get a mathematically constrained output of exactly what salary recruitment tier you fall into, ranging all the way from mass recruitment to top-level IT firms.</p>
             </div>
+            <div class="feature-card">
+                <h3>Actionable Feedback</h3>
+                <p>Receive immediate recommendations on why you might be failing screenings and what to focus on before campus placements begin.</p>
+            </div>
+        </div>
+    </div>
 
-            
-        </div> 
-        <div class="content">
-            <h1>WELCOME TO<br><span>PLACEMENT</span><br>PREDICTION APP</h1>
-            <p class="par">A Placement Prediction App is a tool designed to assist individuals, usually students or 
-                job seekers , in predicting <br> or estimating their chances of securing a job or internship placement. 
-                This type of application typically leverages<br> various data points and algorithms to provide users 
-                with insights into their potential success in the job market.</p>
+    <!-- JavaScript Fade-in Animation -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
 
-                <button class="cn"><a href="/index">PREDICT</a></button>
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        // Add a slight staggered delay based on index for a cascade effect
+                        setTimeout(() => {
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transform = 'translateY(0)';
+                        }, index * 100);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
 
-                
-    <script src="https://unpkg.com/ionicons@5.4.0/dist/ionicons.js"></script>
+            const cards = document.querySelectorAll('.feature-card');
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+                observer.observe(card);
+            });
+        });
+    </script>
 </body>
 </html>

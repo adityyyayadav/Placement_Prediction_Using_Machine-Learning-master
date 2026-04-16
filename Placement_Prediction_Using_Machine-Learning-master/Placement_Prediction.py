@@ -4,7 +4,7 @@ import pickle
 from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestClassifier
 from sklearn import preprocessing
-df = pd.read_csv('data2.csv')
+df = pd.read_csv('Placement_Prediction_data.csv')
 df = df.loc[:, ~df.columns.str.contains('^Unnamed')]
 df.fillna(0,inplace=True)
 x=df.drop(['StudentId','PlacementStatus'],axis=1)
@@ -18,7 +18,5 @@ classify.fit(x_train, y_train)
 ypred=classify.predict(x_test)
 from sklearn.metrics import accuracy_score
 a=accuracy_score(ypred,y_test)
-print(a)
+print(f"Placement Model Accuracy: {a}")
 pickle.dump(classify, open('model.pkl','wb'))
-model = pickle.load(open('model.pkl','rb'))
-print(classify.predict([[8,1,3,2,9,4.8,0,1,71,87,0]]))

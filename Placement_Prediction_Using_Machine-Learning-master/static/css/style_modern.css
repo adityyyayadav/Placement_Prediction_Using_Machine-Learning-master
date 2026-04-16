@@ -1,0 +1,249 @@
+:root {
+    --sc-orange: #ff5500;
+    --sc-black: #000000;
+    --sc-dark-bg: #121212;
+    --sc-panel-bg: #1e1e1e;
+    --sc-text-main: #f2f2f2;
+    --sc-text-muted: #999999;
+    --sc-border: #333333;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background-color: var(--sc-dark-bg);
+    color: var(--sc-text-main);
+}
+
+/* Navbar */
+.navbar {
+    width: 100%;
+    padding: 0 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--sc-black);
+    height: 60px;
+}
+
+.logo {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--sc-text-main);
+    letter-spacing: 0px;
+}
+
+.menu ul {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.menu ul li a {
+    color: var(--sc-text-muted);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: color 0.1s;
+}
+
+.menu ul li a:hover {
+    color: var(--sc-text-main);
+}
+
+/* Cards & Containers */
+.container, .glass-card {
+    background-color: var(--sc-panel-bg);
+    border: none;
+    border-radius: 4px; /* Subtle radius */
+    padding: 2.5rem;
+    width: 90%;
+    max-width: 900px;
+    margin: 3rem auto;
+}
+
+/* Typography */
+h1 {
+    font-size: 2.8rem;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    color: var(--sc-text-main);
+    font-weight: 800;
+}
+
+p {
+    color: var(--sc-text-muted);
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-bottom: 2rem;
+}
+
+/* Forms */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.2rem;
+    margin-bottom: 2rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--sc-text-muted);
+}
+
+input, select {
+    width: 100%;
+    padding: 0.75rem;
+    background-color: var(--sc-black);
+    border: 1px solid var(--sc-border);
+    border-radius: 3px;
+    color: var(--sc-text-main);
+    font-size: 0.95rem;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #666;
+}
+
+select option {
+    background-color: var(--sc-black);
+    color: var(--sc-text-main);
+}
+
+/* Buttons */
+button, .btn {
+    display: inline-block;
+    padding: 0.85rem 1.5rem;
+    background-color: var(--sc-orange);
+    border: 1px solid var(--sc-orange);
+    border-radius: 3px;
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.1s ease;
+}
+
+button:hover, .btn:hover {
+    background-color: #cc4400; /* Darker orange */
+}
+
+.btn-white {
+    background-color: #ffffff;
+    color: #333333;
+    border-color: #e5e5e5;
+}
+
+.btn-white:hover {
+    background-color: #f2f2f2;
+    border-color: #cccccc;
+}
+
+/* Home specific (SoundCloud Hero Style) */
+.hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    height: 480px;
+    padding: 3rem 5%;
+    text-align: left;
+    /* Pure CSS, non-AI dark niche theme (SoundCloud glow effect) */
+    background: radial-gradient(circle at right top, #331100 0%, #121212 40%, #000000 100%);
+    border-bottom: 2px solid var(--sc-orange);
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.hero p {
+    color: #cccccc;
+    font-size: 1.15rem;
+    max-width: 500px;
+    margin-bottom: 1.5rem;
+}
+
+/* Result specific */
+.result-card {
+    text-align: center;
+}
+
+.result-card h2 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    color: var(--sc-text-main);
+}
+
+.result-card .prediction-text {
+    font-size: 1.3rem; 
+    color: var(--sc-text-main); 
+    font-weight: bold; 
+    margin-bottom: 1rem;
+}
+
+.result-card .salary-text {
+    font-size: 1.15rem; 
+    color: var(--sc-orange);
+}
+
+/* Home Page Features Grid */
+.features-section {
+    padding: 0 5% 4rem 5%;
+    max-width: 1200px;
+    margin: auto;
+    width: 100%;
+}
+
+.features-section h2 {
+    color: var(--sc-text-main);
+    font-size: 2rem;
+    margin-bottom: 2rem;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.feature-card {
+    background-color: var(--sc-panel-bg);
+    padding: 2.5rem 2rem;
+    border-radius: 4px;
+    border-top: 3px solid var(--sc-orange);
+    transition: transform 0.2s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    background-color: #242424;
+}
+
+.feature-card h3 {
+    margin-bottom: 1rem;
+    color: var(--sc-text-main);
+    font-size: 1.4rem;
+}
+
+.feature-card p {
+    margin-bottom: 0;
+    font-size: 1rem;
+}
